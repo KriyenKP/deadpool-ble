@@ -18,26 +18,50 @@ written for it and notes on how it talks over Bluetooth.
 > Hasbro's and Marvel's script, so the lists here give only numbers and the toy's own
 > names. If you own the toy, you can [ask for the full list](#full-transcripts).
 
-## Setup
+## Quick start
 
-Needs Python 3.9+ and a computer with Bluetooth LE (Windows, macOS or Linux).
+You need Python 3.9+ and a computer with Bluetooth LE (Windows, macOS or Linux).
 
-```
-pip install -r requirements.txt
-python deadpool.py
-```
+1. Get the code and install the one dependency ([bleak](https://github.com/hbldh/bleak)):
 
-Turn the head on first. Close the official app on your phone, because the toy only
-accepts one Bluetooth connection at a time. The script finds the toy (it advertises as
-`WilsonBLE`), connects and logs in. Wait for `AUTH -> authenticated`, then type commands:
+   ```
+   git clone https://github.com/KriyenKP/deadpool-ble.git
+   cd deadpool-ble
+   pip install -r requirements.txt
+   ```
 
-```
-> seq 330
-SEQUENCE 330 MakeMeDo_01 finished
-> seq 555 ; talk 3
-> batt
-BATTERY -> 64%
-```
+2. Turn the head on, and close the official app on your phone (the toy accepts only one
+   Bluetooth connection at a time).
+
+3. Run the script:
+
+   ```
+   python deadpool.py
+   ```
+
+   It finds the toy (it advertises as `WilsonBLE`), connects and logs in. Wait for
+   `AUTH -> authenticated`. If it stays `not authenticated`, see [Pairing](#pairing).
+
+4. Type commands at the `>` prompt:
+
+   | Try this | What happens |
+   |---|---|
+   | `seq 330` | He says a line and moves his head |
+   | `seq 555 ; talk 3` | A line, then 3 seconds of extra jabbering |
+   | `play 7` | A clip, sound only |
+   | `talk 5` | Mouth and head move, no sound |
+   | `batt` | Battery level |
+   | `help` | Every command |
+   | `quit` | Disconnect and exit |
+
+   ```
+   > seq 330
+   SEQUENCE 330 MakeMeDo_01 finished
+   > batt
+   BATTERY -> 64%
+   ```
+
+Pick other lines from [QUOTES.md](QUOTES.md) (sequences) and [CLIPS.md](CLIPS.md) (clips).
 
 ## Commands
 
