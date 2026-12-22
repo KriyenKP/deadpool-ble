@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# your personal pairing ID - keep it private
+deadpool_id.txt
