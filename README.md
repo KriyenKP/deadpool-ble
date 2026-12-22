@@ -13,6 +13,11 @@ Marvel are trademarks of Marvel; the toy, its voice lines and its app belong to 
 Marvel. This repository contains none of the toy's audio, app or firmware: only code
 written for it and notes on how it talks over Bluetooth.
 
+> **Why there's no quote list:** I've transcribed every line the toy says, but I've
+> deliberately left that out of this repository to avoid copyright problems. The lines are
+> Hasbro's and Marvel's script, so the lists here give only numbers and the toy's own
+> names. If you own the toy, you can [ask for the full list](#full-transcripts).
+
 ## Setup
 
 Needs Python 3.9+ and a computer with Bluetooth LE (Windows, macOS or Linux).
